@@ -112,16 +112,6 @@ button {
   text-decoration: none;
 }
 
-.sound {
-  border: 1px solid var(--line);
-  background: white;
-  color: var(--deep);
-  padding: 9px 12px;
-  border-radius: 999px;
-  font-size: 11px;
-}
-
-.sound:focus-visible,
 .btn:focus-visible,
 .envelope:focus-visible {
   outline: 3px solid #e7a0b4;

@@ -1,43 +1,60 @@
-// ===== Sound =====
-let audioOn = false;
-let audioCtx = null;
+// ===== Background music =====
+const music = document.getElementById("bgMusic");
+const TARGET_VOLUME = 0.5;
+let musicStarted = false;
 
-const soundBtn = document.getElementById("soundBtn");
+function fadeIn(audio, target, duration) {
+  const steps = 30;
+  const stepTime = duration / steps;
+  let i = 0;
+  audio.volume = 0;
+  const timer = setInterval(() => {
+    i++;
+    audio.volume = Math.min(target, (target * i) / steps);
+    if (i >= steps) clearInterval(timer);
+  }, stepTime);
+}
 
-function chime() {
-  if (!audioOn) return;
-  try {
-    audioCtx =
-      audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-    if (audioCtx.state === "suspended") audioCtx.resume();
-
-    const now = audioCtx.currentTime;
-    [523.25, 659.25, 783.99].forEach((freq, i) => {
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      const start = now + i * 0.11;
-
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(freq, start);
-      gain.gain.setValueAtTime(0.0001, start);
-      gain.gain.exponentialRampToValueAtTime(0.07, start + 0.025);
-      gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.42);
-
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start(start);
-      osc.stop(start + 0.45);
-    });
-  } catch (e) {
-    // ignore audio errors
+function startMusic() {
+  if (musicStarted) return;
+  music.volume = 0;
+  const attempt = music.play();
+  if (attempt !== undefined) {
+    attempt
+      .then(() => {
+        musicStarted = true;
+        fadeIn(music, TARGET_VOLUME, 2500);
+        removeGestureListeners();
+      })
+      .catch(() => {
+        // Na-block ng browser; susubukan ulit sa susunod na tap/click
+      });
   }
 }
 
-soundBtn.addEventListener("click", () => {
-  audioOn = !audioOn;
-  soundBtn.textContent = "Sound: " + (audioOn ? "on" : "off");
-  soundBtn.setAttribute("aria-pressed", String(audioOn));
-  if (audioOn) chime();
+// Browsers block autoplay hangga't walang tap/click/key ng user.
+// Kaya sa kauna-unahang interaction (kahit saan sa page) magsisimula ang music.
+const gestureEvents = ["pointerdown", "touchstart", "keydown", "click"];
+function removeGestureListeners() {
+  gestureEvents.forEach((evt) =>
+    window.removeEventListener(evt, startMusic),
+  );
+}
+gestureEvents.forEach((evt) =>
+  window.addEventListener(evt, startMusic, { passive: true }),
+);
+
+// Subukan din agad pagka-load (gagana lang sa ilang browser)
+window.addEventListener("load", startMusic);
+
+// I-pause kapag nag-switch ng tab, i-resume pag balik
+document.addEventListener("visibilitychange", () => {
+  if (!musicStarted) return;
+  if (document.hidden) {
+    music.pause();
+  } else {
+    music.play().catch(() => {});
+  }
 });
 
 // ===== Envelope =====
@@ -51,13 +68,14 @@ function goToPhoto() {
 }
 
 function openLetter() {
+  startMusic();
+
   if (envelope.classList.contains("open")) {
     goToPhoto();
     return;
   }
 
   envelope.classList.add("open");
-  chime();
   tapHint.textContent = "A LITTLE SURPRISE, JUST FOR YOU";
   openBtn.textContent = "Scroll to our story";
   setTimeout(goToPhoto, 850);
@@ -69,7 +87,6 @@ openBtn.addEventListener("click", openLetter);
 // ===== Read it again =====
 document.getElementById("againBtn").addEventListener("click", () => {
   window.scrollTo({ top: 0, behavior: "smooth" });
-  chime();
 });
 
 // ===== Scroll reveal =====

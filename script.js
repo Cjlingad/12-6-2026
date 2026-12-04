@@ -216,3 +216,55 @@ updateProgress();
   render();
   showCard(0);
 })();
+
+//dagdag to
+function createFloatingDecorations() {
+  const container = document.getElementById("sideDecorations");
+  if (!container) return;
+
+  const images = [
+    "assets/bow-floating.png",
+    "assets/heart-floating.png",
+    "assets/melody-floating.png",
+    "assets/kitty-floating.png"
+  ];
+
+  const mobile = window.innerWidth <= 700;
+  const pageHeight = document.documentElement.scrollHeight;
+  const spacing = mobile ? 330 : 420;
+  const total = Math.ceil(pageHeight / spacing);
+
+  container.style.height = `${pageHeight}px`;
+  container.innerHTML = "";
+
+  for (let i = 0; i < total; i++) {
+    const img = document.createElement("img");
+
+    img.src = images[i % images.length];
+    img.className = "side-decoration";
+    img.alt = "";
+
+    const isLeft = i % 2 === 0;
+    const top = i * spacing + Math.random() * (spacing * 0.7);
+    const sidePosition = mobile
+      ? 2 + Math.random() * 2
+      : 3 + Math.random() * 3;
+
+    img.style.top = `${top}px`;
+
+    if (isLeft) {
+      img.style.left = `${sidePosition}%`;
+    } else {
+      img.style.right = `${sidePosition}%`;
+    }
+
+    img.style.animationDuration = `${4 + Math.random() * 3}s`;
+    img.style.animationDelay = `${-Math.random() * 5}s`;
+
+    container.appendChild(img);
+  }
+}
+
+createFloatingDecorations();
+window.addEventListener("load", createFloatingDecorations);
+window.addEventListener("resize", createFloatingDecorations);

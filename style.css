@@ -75,6 +75,81 @@ button {
   z-index: 20;
 }
 
+/* ===== Floating pixel-art decorations ===== */
+.side-decorations {
+  position: fixed;
+  inset: 0;
+  z-index: 101;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.side-decoration {
+  position: absolute;
+  display: block;
+  width: clamp(44px, calc(50vw - 548px), 120px);
+  height: auto;
+  image-rendering: pixelated;
+  animation: side-float 5.5s ease-in-out infinite;
+}
+
+.side-decoration--bow {
+  top: 12%;
+  left: max(4px, calc(50vw - 668px));
+}
+
+.side-decoration--heart {
+  top: 30%;
+  right: max(4px, calc(50vw - 668px));
+  animation-delay: -2.1s;
+}
+
+.side-decoration--melody {
+  bottom: 8%;
+  left: max(4px, calc(50vw - 668px));
+  animation-delay: -3.4s;
+}
+
+.side-decoration--kitty {
+  right: max(4px, calc(50vw - 668px));
+  bottom: 7%;
+  animation-delay: -1.2s;
+}
+
+@keyframes side-float {
+  50% {
+    transform: translateY(-12px) rotate(-3deg);
+  }
+}
+
+/* Keep floating PNG decorations visible on tablets and mobile.
+   The original 1183px rule hid the entire decoration layer. */
+@media (max-width: 700px) {
+  .side-decoration {
+    width: clamp(34px, 9vw, 52px);
+  }
+
+  .side-decoration--bow {
+    top: 14%;
+    left: 8px;
+  }
+
+  .side-decoration--heart {
+    top: 32%;
+    right: 8px;
+  }
+
+  .side-decoration--melody {
+    bottom: 10%;
+    left: 8px;
+  }
+
+  .side-decoration--kitty {
+    right: 8px;
+    bottom: 9%;
+  }
+}
+
 /* ===== Top bar ===== */
 .topbar {
   position: sticky;

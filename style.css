@@ -716,3 +716,192 @@ footer {
     transform: none;
   }
 }
+
+/* ===== Intro cards ===== */
+body.intro-active {
+  overflow: hidden;
+  height: 100svh;
+}
+
+/* Hero papasok na may animation pagkatapos ng intro */
+.hero-inner {
+  transition:
+    opacity 0.9s ease 0.5s,
+    transform 0.9s ease 0.5s;
+}
+
+body.intro-active .hero-inner {
+  opacity: 0;
+  transform: translateY(26px);
+}
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.intro.done {
+  display: none;
+}
+
+.intro.open {
+  pointer-events: none;
+}
+
+/* Dalawang panel na bubukas na parang kurtina */
+.intro-panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  background-color: #fae9ee;
+  background-image: radial-gradient(#e3a3b5 1px, transparent 1px);
+  background-size: 17px 17px;
+  transition: transform 1.05s cubic-bezier(0.7, 0, 0.2, 1);
+  z-index: 0;
+}
+
+.intro-panel.left {
+  left: 0;
+}
+
+.intro-panel.right {
+  right: 0;
+}
+
+.intro.open .intro-panel.left {
+  transform: translateX(-102%);
+}
+
+.intro.open .intro-panel.right {
+  transform: translateX(102%);
+}
+
+.intro .float-pixel {
+  z-index: 1;
+}
+
+.intro-stage {
+  position: relative;
+  z-index: 2;
+  width: min(92vw, 460px);
+  text-align: center;
+  transition:
+    opacity 0.45s ease,
+    transform 0.45s ease;
+}
+
+.intro.leaving .intro-stage {
+  opacity: 0;
+  transform: scale(0.94) translateY(-12px);
+}
+
+.intro-count {
+  font:
+    11px "DM Mono",
+    monospace;
+  letter-spacing: 0.16em;
+  color: #b17e8d;
+  margin-bottom: 18px;
+}
+
+.intro-cards {
+  display: grid;
+}
+
+.intro-card {
+  grid-area: 1 / 1;
+  position: relative;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: 7px 7px 0 #f3d3dc;
+  padding: 44px 30px 34px;
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(34px) scale(0.9) rotate(-2deg);
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s ease,
+    visibility 0s linear 0.4s;
+}
+
+.intro-card:before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  margin-left: -26px;
+  width: 52px;
+  height: 12px;
+  background: #efc2cd;
+  transform: rotate(-3deg);
+}
+
+.intro-card.active {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.45s ease,
+    transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1),
+    visibility 0s;
+}
+
+.intro-card.out {
+  transform: translateY(-30px) scale(0.95) rotate(2deg);
+}
+
+.intro-kicker {
+  font:
+    10px "DM Mono",
+    monospace;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #b47b8c;
+}
+
+.intro-text {
+  font:
+    clamp(24px, 6vw, 33px) / 1.4 "Playfair Display",
+    serif;
+  color: var(--deep);
+  margin: 0;
+}
+
+.intro-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 26px;
+}
+
+.intro-dots span {
+  width: 8px;
+  height: 8px;
+  background: #efc9d3;
+  transition:
+    background 0.3s,
+    transform 0.3s;
+}
+
+.intro-dots span.on {
+  background: var(--deep);
+  transform: scale(1.25);
+}
+
+@media (max-width: 700px) {
+  .intro-card {
+    padding: 40px 22px 30px;
+    min-height: 280px;
+  }
+}

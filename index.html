@@ -22,6 +22,86 @@
     <!-- Background music: palitan ang filename kung hindi mp3 -->
     <audio id="bgMusic" src="assets/music.mp3" loop preload="auto"></audio>
 
+    <!-- ===== INTRO CARDS =====
+         Para mag-dagdag o mag-bawas ng card, kopyahin o burahin lang ang
+         isang <article class="intro-card">. Ang huling card ang may
+         id="introGo" na button na papasok sa main page. -->
+    <div
+      class="intro"
+      id="intro"
+      role="dialog"
+      aria-modal="true"
+      aria-label="A little message for you"
+    >
+      <div class="intro-panel left"></div>
+      <div class="intro-panel right"></div>
+
+      <span class="float-pixel" style="top: 14%; left: 12%"></span>
+      <span
+        class="float-pixel"
+        style="top: 24%; right: 14%; animation-delay: 1s"
+      ></span>
+      <span
+        class="float-pixel"
+        style="bottom: 16%; left: 18%; animation-delay: 2s"
+      ></span>
+      <span
+        class="float-pixel"
+        style="bottom: 22%; right: 12%; animation-delay: 1.5s"
+      ></span>
+
+      <div class="intro-stage" id="introStage">
+        <div class="intro-count" id="introCount"></div>
+
+        <div class="intro-cards" id="introCards">
+          <article class="intro-card">
+            <div class="intro-kicker">A little message for you</div>
+            <p class="intro-text">Happy anniversary, baby.</p>
+            <button class="btn intro-next" type="button">Next</button>
+          </article>
+
+          <article class="intro-card">
+            <div class="intro-kicker">Tanong</div>
+            <p class="intro-text">Alam mo ba kung bakit ko ginawa 'to?</p>
+            <button class="btn intro-next" type="button">Bakit?</button>
+          </article>
+
+          <article class="intro-card">
+            <div class="intro-kicker">Sagot</div>
+            <p class="intro-text">
+              Kasi gusto kong may maibigay sa'yo na galing talaga sa akin.
+            </p>
+            <button class="btn intro-next" type="button">Next</button>
+          </article>
+
+          <article class="intro-card">
+            <div class="intro-kicker">About this website</div>
+            <p class="intro-text">
+              I designed this website the way you like it. You like pink, so I
+              made it pink.
+            </p>
+            <button class="btn intro-next" type="button">Next</button>
+          </article>
+
+          <article class="intro-card">
+            <div class="intro-kicker">One more thing</div>
+            <p class="intro-text">Mahal na mahal kita.</p>
+            <button class="btn intro-next" type="button">Next</button>
+          </article>
+
+          <article class="intro-card">
+            <div class="intro-kicker">Last na</div>
+            <p class="intro-text">Are you ready?</p>
+            <button class="btn intro-next" id="introGo" type="button">
+              Yes, I'm ready
+            </button>
+          </article>
+        </div>
+
+        <div class="intro-dots" id="introDots" aria-hidden="true"></div>
+      </div>
+    </div>
+
     <header class="topbar">
       <div class="wrap nav">
         <div class="brand">For Baby.</div>

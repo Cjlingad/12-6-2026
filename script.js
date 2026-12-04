@@ -126,3 +126,93 @@ updateProgress();
     el.textContent = days.toLocaleString() + " DAYS OF CHOOSING EACH OTHER";
   }
 })();
+
+// ===== Intro cards =====
+(function () {
+  const intro = document.getElementById("intro");
+  if (!intro) return;
+
+  const cards = Array.from(intro.querySelectorAll(".intro-card"));
+  const count = document.getElementById("introCount");
+  const dotsWrap = document.getElementById("introDots");
+  const goBtn = document.getElementById("introGo");
+
+  let index = 0;
+  let busy = false;
+
+  document.body.classList.add("intro-active");
+  window.scrollTo(0, 0);
+
+  // Dots
+  const dots = cards.map(() => {
+    const dot = document.createElement("span");
+    dotsWrap.appendChild(dot);
+    return dot;
+  });
+
+  function render() {
+    count.textContent =
+      String(index + 1).padStart(2, "0") +
+      " / " +
+      String(cards.length).padStart(2, "0");
+    dots.forEach((dot, i) => dot.classList.toggle("on", i === index));
+  }
+
+  function showCard(i) {
+    cards[i].classList.remove("out");
+    cards[i].classList.add("active");
+    render();
+    const btn = cards[i].querySelector(".intro-next");
+    if (btn) btn.focus({ preventScroll: true });
+  }
+
+  function nextCard() {
+    if (busy) return;
+    busy = true;
+    startMusic(); // gesture ng user, kaya papayagan ng browser
+
+    const current = cards[index];
+    current.classList.remove("active");
+    current.classList.add("out");
+    index++;
+
+    setTimeout(() => {
+      showCard(index);
+      busy = false;
+    }, 320);
+  }
+
+  function finishIntro() {
+    if (busy) return;
+    busy = true;
+    startMusic();
+
+    // 1) mawawala ang card
+    intro.classList.add("leaving");
+
+    // 2) bubukas ang kurtina at papasok ang hero
+    setTimeout(() => {
+      window.scrollTo(0, 0);
+      intro.classList.add("open");
+      document.body.classList.remove("intro-active");
+    }, 450);
+
+    // 3) tanggalin na ang overlay
+    setTimeout(() => {
+      intro.classList.add("done");
+      envelope.focus({ preventScroll: true });
+    }, 1700);
+  }
+
+  cards.forEach((card, i) => {
+    const btn = card.querySelector(".intro-next");
+    if (!btn) return;
+    btn.addEventListener("click", () => {
+      if (i === cards.length - 1) finishIntro();
+      else nextCard();
+    });
+  });
+
+  render();
+  showCard(0);
+})();
